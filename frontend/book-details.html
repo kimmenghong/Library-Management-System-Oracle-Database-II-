@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Book details and availability from the library catalog.">
+  <title>Book Details | Advanced University Library</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="library-logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="public-site" data-page="details">
+  <header class="public-header">
+    <nav class="navbar navbar-expand-lg container" aria-label="Main navigation">
+      <a class="navbar-brand public-brand" href="index.html">
+        <span class="public-brand-mark" aria-hidden="true"><img src="library-logo.png" alt=""></span>
+        <span><strong id="publicLibraryName">Advanced University Library</strong><small>Learning & research</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNav" aria-controls="publicNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="publicNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="catalog.html">Book Catalog</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact Us</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-primary" href="login.html">Sign In</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="public-details-main">
+    <div class="container">
+      <nav class="public-breadcrumb" aria-label="Breadcrumb"><a href="catalog.html">Book Catalog</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span>Book Details</span></nav>
+      <div id="bookDetailsMessage" class="public-inline-message" role="status" hidden></div>
+      <section id="bookDetailsContent" class="public-book-details" aria-live="polite">
+        <p class="public-loading">Loading book details...</p>
+      </section>
+      <section class="public-related-section" id="relatedSection" hidden>
+        <div class="public-section-heading"><div><p class="public-eyebrow">Continue exploring</p><h2>Related Books</h2></div><a class="public-text-link" href="catalog.html">Browse all books <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a></div>
+        <div class="public-book-grid public-book-grid-home" id="relatedBooksGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="public-footer">
+    <div class="container public-footer-grid">
+      <div><a class="public-brand public-footer-brand" href="index.html"><span class="public-brand-mark" aria-hidden="true"><img src="library-logo.png" alt=""></span><span><strong id="footerLibraryName">Advanced University Library</strong><small>Learning & research</small></span></a><p class="public-footer-description">Explore the collection and find resources to support learning and research.</p></div>
+      <div><h2>Quick Links</h2><a href="catalog.html">Book Catalog</a><a href="index.html#about">About Us</a><a href="index.html#contact">Contact Us</a></div>
+      <div><h2>Library Desk</h2><p>Borrowing and reservations are handled by library staff.</p><a href="index.html#contact">Contact Us</a></div>
+    </div>
+    <div class="container public-footer-bottom"><span>&copy; <span class="copyrightYear"></span> <span id="copyrightLibraryName">Advanced University Library</span></span><span>Developed by <strong>KIM MENG HONG</strong></span></div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/public-catalog.js"></script>
+</body>
+</html>

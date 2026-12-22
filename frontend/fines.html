@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fines & Payments - Advanced Library Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="library-logo.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/fines-receipt.css">
+</head>
+<body class="admin-page">
+  <div class="d-flex" id="appShell">
+    <!-- Dynamic Sidebar -->
+    <aside class="sidebar bg-dark text-white p-3">
+      <div class="sidebar-brand mb-4">
+        <div class="brand-mark" aria-hidden="true"><img src="library-logo.png" alt=""></div>
+        <div>
+          <h3 class="mb-0 fs-5 fw-bold">Library</h3>
+          <span class="text-muted small">Control Desk</span>
+        </div>
+      </div>
+      <nav class="nav flex-column sidebar-nav"></nav>
+      <p class="project-credit">Developed by <strong>KIM MENG HONG</strong></p>
+    </aside>
+
+    <main class="main-content p-4 flex-grow-1">
+      <header class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+          <p class="text-uppercase text-primary fw-bold small mb-1">Financial Desk</p>
+          <h1 class="h3 fw-bold mb-1" id="finesPageTitle">Fines & Payment Management</h1>
+          <p class="text-secondary small mb-0" id="finesPageSubtitle">Collect overdue penalty fees, monitor settlement history, and audit cashier staff logs.</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="notification-bell-btn" id="notificationBell" aria-label="Notifications"></button>
+          <button id="logoutBtn" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-right-from-bracket me-1"></i>Logout</button>
+        </div>
+      </header>
+
+      <!-- Metric Cards -->
+      <div class="row g-3 mb-4" id="fineMetricsRow">
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm p-3">
+            <div class="d-flex align-items-center justify-content-between">
+              <div>
+                <span class="text-muted small fw-semibold text-uppercase">Total Unpaid Fines</span>
+                <h3 class="fw-bold mb-0 text-danger mt-1" id="totalUnpaidAmount">$0.00</h3>
+                <small class="text-secondary" id="totalUnpaidCount">0 open records</small>
+              </div>
+              <div class="bg-danger bg-opacity-10 text-danger rounded-circle p-3"><i class="fa-solid fa-triangle-exclamation fa-lg"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm p-3">
+            <div class="d-flex align-items-center justify-content-between">
+              <div>
+                <span class="text-muted small fw-semibold text-uppercase">Total Collected Fines</span>
+                <h3 class="fw-bold mb-0 text-success mt-1" id="totalPaidAmount">$0.00</h3>
+                <small class="text-secondary" id="totalPaidCount">0 settled</small>
+              </div>
+              <div class="bg-success bg-opacity-10 text-success rounded-circle p-3"><i class="fa-solid fa-circle-check fa-lg"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm p-3">
+            <div class="d-flex align-items-center justify-content-between">
+              <div>
+                <span class="text-muted small fw-semibold text-uppercase">Total Penalty Records</span>
+                <h3 class="fw-bold mb-0 text-primary mt-1" id="totalFineRecords">0</h3>
+                <small class="text-secondary">Historical fine ledger</small>
+              </div>
+              <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-3"><i class="fa-solid fa-receipt fa-lg"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action & Filter Bar -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-3">
+          <div class="row g-2 align-items-center">
+            <div class="col-md-4">
+              <div class="input-group input-group-sm">
+                <span class="input-group-text bg-light"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                <input type="text" id="fineSearch" class="form-control" placeholder="Search member, code, book, fine ID...">
+              </div>
+            </div>
+            <div class="col-md-2">
+              <select id="statusFilter" class="form-select form-select-sm">
+                <option value="ALL">All Statuses</option>
+                <option value="UNPAID" selected>Unpaid Only</option>
+                <option value="PAID">Paid Only</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <input type="date" id="fineStartDate" class="form-control form-control-sm" title="From Date">
+            </div>
+            <div class="col-md-2">
+              <input type="date" id="fineEndDate" class="form-control form-control-sm" title="To Date">
+            </div>
+            <div class="col-md-2 text-end d-flex gap-1">
+              <button type="button" id="applyFilterBtn" class="btn btn-sm btn-primary w-50"><i class="fa-solid fa-filter me-1"></i>Filter</button>
+              <button type="button" id="resetFilterBtn" class="btn btn-sm btn-outline-secondary w-50"><i class="fa-solid fa-arrows-rotate me-1"></i>Reset</button>
+            </div>
+          </div>
+          <div id="fineMessage" class="mt-2"></div>
+        </div>
+      </div>
+
+      <!-- Fines Table -->
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span class="fw-bold fs-6 text-dark"><i class="fa-solid fa-file-invoice-dollar text-primary me-2"></i>Fines Ledger & Payment Transactions</span>
+          <span class="badge bg-light text-dark border" id="tableRecordMeta">Loading...</span>
+        </div>
+        <div class="card-body p-0 table-responsive">
+          <table class="table table-hover align-middle mb-0" id="finesMasterTable">
+            <thead class="table-light text-secondary small text-uppercase">
+              <tr>
+                <th class="ps-3" style="width: 100px;">Fine ID</th>
+                <th>Member</th>
+                <th>Book Title</th>
+                <th>Borrow Ref</th>
+                <th>Fine Amount</th>
+                <th>Date Issued</th>
+                <th>Status</th>
+                <th>Settlement Info</th>
+                <th class="text-end pe-3" style="min-width: 130px;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="9" class="text-center py-4 text-muted"><i class="fa-solid fa-spinner fa-spin me-2"></i>Loading fines records...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer bg-white border-top py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span class="text-muted small" id="paginationInfo">Showing 0 of 0 records</span>
+          <nav aria-label="Fines Pagination">
+            <ul class="pagination pagination-sm mb-0" id="paginationControls"></ul>
+          </nav>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Collect Payment Modal -->
+  <div class="modal fade" id="collectPaymentModal" tabindex="-1" aria-labelledby="collectPaymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <form id="collectPaymentForm">
+          <div class="modal-header bg-light">
+            <h5 class="modal-title fw-bold" id="collectPaymentModalLabel">
+              <i class="fa-solid fa-cash-register text-success me-2"></i>Collect Fine Settlement
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-4">
+            <input type="hidden" id="pay_fine_id">
+            <div class="p-3 bg-light rounded border mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-muted small">Fine Reference</span>
+                <strong class="font-monospace text-dark" id="modalFineRef">#0</strong>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-muted small">Member Name</span>
+                <strong class="text-dark" id="modalMemberName">-</strong>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-muted small">Book Title</span>
+                <span class="text-truncate fw-semibold" style="max-width: 220px;" id="modalBookTitle">-</span>
+              </div>
+              <hr class="my-2">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-dark">Amount Due</span>
+                <h4 class="fw-bold text-danger mb-0" id="modalFineAmount">$0.00</h4>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Payment Method <span class="text-danger">*</span></label>
+              <select id="modalPaymentMethod" class="form-select form-select-sm" required>
+                <option value="Cash" selected>Cash (Circulation Counter)</option>
+                <option value="Debit/Credit Card">Debit/Credit Card</option>
+                <option value="Bank Transfer">Bank Transfer (ABA / KHQR / Wing)</option>
+                <option value="Administrative Waiver">Administrative Waiver</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Receiving Staff / Cashier</label>
+              <input type="text" id="modalCashierStaff" class="form-control form-control-sm bg-light" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Payment Notes / Receipt Ref</label>
+              <input type="text" id="modalPaymentNotes" class="form-control form-control-sm" placeholder="Optional transaction receipt number or note">
+            </div>
+
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" id="confirmPaymentCheck" required>
+              <label class="form-check-label small" for="confirmPaymentCheck">
+                I confirm that the fine amount of <strong id="confirmAmountText">$0.00</strong> has been collected.
+              </label>
+            </div>
+            <div id="modalPaymentMessage" class="mt-2"></div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-success btn-sm px-3" id="confirmPayBtn">
+              <i class="fa-solid fa-check me-1"></i>Confirm & Collect Fine
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt View Modal -->
+  <div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered receipt-dialog">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="receiptModalLabel">
+            <i class="fa-solid fa-receipt text-primary me-2"></i>Official Fine Payment Receipt
+          </h5>
+        </div>
+        <div class="modal-body receipt-body" id="receiptPrintArea">
+          <div class="receipt-heading">
+            <div class="receipt-library-name">University Library Management System</div>
+            <div class="receipt-subtitle">Overdue Book Fine Payment Receipt</div>
+            <div class="receipt-status">PAID & SETTLED</div>
+          </div>
+
+          <div class="receipt-details">
+            <div class="receipt-fields">
+              <div class="receipt-field-label">Receipt / Fine ID:</div>
+              <div class="receipt-field-value fw-bold font-monospace" id="rcptFineId">-</div>
+              <div class="receipt-field-label">Borrow Loan Ref:</div>
+              <div class="receipt-field-value font-monospace" id="rcptBorrowId">-</div>
+              <div class="receipt-field-label">Member:</div>
+              <div class="receipt-field-value fw-semibold" id="rcptMember">-</div>
+              <div class="receipt-field-label">Book Title:</div>
+              <div class="receipt-field-value" id="rcptBookTitle">-</div>
+              <div class="receipt-field-label">Barcode:</div>
+              <div class="receipt-field-value font-monospace" id="rcptBarcode">-</div>
+              <div class="receipt-field-label">Due Date:</div>
+              <div class="receipt-field-value" id="rcptDueDate">-</div>
+              <div class="receipt-field-label">Payment Date:</div>
+              <div class="receipt-field-value" id="rcptPaidDate">-</div>
+              <div class="receipt-field-label">Payment Method:</div>
+              <div class="receipt-field-value fw-semibold" id="rcptMethod">-</div>
+              <div class="receipt-field-label">Processed By:</div>
+              <div class="receipt-field-value" id="rcptCashier">-</div>
+            </div>
+            <hr class="my-2">
+            <div class="receipt-total">
+              <span class="fw-bold">Total Paid</span>
+              <h4 class="fw-bold text-success mb-0" id="rcptAmount">$0.00</h4>
+            </div>
+          </div>
+          <div class="receipt-thanks">Thank you for returning books on time and keeping library resources accessible.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-outline-primary" id="printReceiptBtn"><i class="fa-solid fa-print me-1"></i>Print Receipt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/fines.js"></script>
+</body>
+</html>

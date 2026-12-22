@@ -1,0 +1,13 @@
+{
+  "name": "library-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "npm start --prefix backend",
+    "dev": "npm run dev --prefix backend",
+    "test": "npm test --prefix backend",
+    "backend-install": "npm install --prefix backend",
+    "backend-start": "npm start --prefix backend",
+    "backend-dev": "npm run dev --prefix backend"
+  }
+}

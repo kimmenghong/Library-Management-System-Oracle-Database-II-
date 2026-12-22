@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Issue Book Loan - Advanced Library Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="library-logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+  <div class="d-flex" id="appShell">
+    <!-- Dynamic Sidebar -->
+    <aside class="sidebar bg-dark text-white p-3">
+      <div class="sidebar-brand mb-4">
+        <div class="brand-mark" aria-hidden="true"><img src="library-logo.png" alt=""></div>
+        <div>
+          <h3 class="mb-0 fs-5 fw-bold">Library</h3>
+          <span class="text-muted small">Control Desk</span>
+        </div>
+      </div>
+      <nav class="nav flex-column sidebar-nav"></nav>
+      <p class="project-credit">Developed by <strong>KIM MENG HONG</strong></p>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content p-4 flex-grow-1">
+      <header class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+          <p class="text-uppercase text-primary fw-bold small mb-1">Circulation Desk</p>
+          <h1 class="h3 fw-bold mb-1">Borrow Book Circulation</h1>
+          <p class="text-secondary small mb-0">Issue book copies to registered members with live barcode scanning and loan quota validation.</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="notification-bell-btn" id="notificationBell" aria-label="Notifications"></button>
+          <button id="logoutBtn" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-right-from-bracket me-1"></i>Logout</button>
+        </div>
+      </header>
+
+      <!-- Main Borrow Desk Grid -->
+      <div class="row g-4 mb-4">
+        <!-- Left: Issue Loan Form -->
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+              <span class="fw-bold fs-6 text-dark"><i class="fa-solid fa-barcode text-primary me-2"></i>Scan or Enter Loan Details</span>
+              <span class="badge bg-light text-primary border" id="staffIdentityBadge">
+                <i class="fa-solid fa-user-shield me-1"></i>Librarian: Loading...
+              </span>
+            </div>
+            <div class="card-body p-4">
+              <form id="borrowForm">
+                <!-- Step 1: Book Barcode Scan -->
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">1. Book Copy Barcode <span class="text-danger">*</span></label>
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-light"><i class="fa-solid fa-barcode text-muted"></i></span>
+                    <input type="text" id="item_barcode" class="form-control" placeholder="Scan or enter the physical copy barcode" required autofocus autocomplete="off">
+                    <button type="button" class="btn btn-outline-secondary" id="lookupBarcodeBtn">
+                      <i class="fa-solid fa-magnifying-glass me-1"></i>Verify
+                    </button>
+                  </div>
+                  <!-- Book Copy Preview Card -->
+                  <div id="bookPreviewBox" class="mt-2 p-3 bg-light rounded border d-none">
+                    <div class="d-flex gap-3 align-items-center">
+                      <div id="prevBookCover" class="rounded overflow-hidden bg-white border" style="width: 50px; height: 70px; flex-shrink: 0;"></div>
+                      <div class="flex-grow-1">
+                        <strong class="d-block text-dark fs-6" id="prevBookTitle">-</strong>
+                        <div class="small text-muted" id="prevBookMeta">-</div>
+                        <div class="small mt-1">
+                          Shelf: <strong id="prevShelfLocation">-</strong> &bull; Condition: <span class="badge bg-light text-dark border" id="prevCondition">-</span>
+                        </div>
+                      </div>
+                      <div class="text-end">
+                        <span class="badge" id="prevCopyStatusBadge">-</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 2: Member Identification -->
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">2. Member ID or Member Code <span class="text-danger">*</span></label>
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-light"><i class="fa-solid fa-id-card text-muted"></i></span>
+                    <input type="text" id="member_input" class="form-control" placeholder="e.g. MBR-000001 or Member ID number" required autocomplete="off">
+                    <button type="button" class="btn btn-outline-secondary" id="lookupMemberBtn">
+                      <i class="fa-solid fa-magnifying-glass me-1"></i>Lookup
+                    </button>
+                  </div>
+                  <!-- Member Preview Card -->
+                  <div id="memberPreviewBox" class="mt-2 p-3 bg-light rounded border d-none">
+                    <div class="d-flex justify-content-between align-items-start">
+                      <div>
+                        <strong class="d-block text-dark" id="prevMemberName">-</strong>
+                        <span class="small text-muted" id="prevMemberInfo">-</span>
+                      </div>
+                      <span class="badge" id="prevMemberStatusBadge">-</span>
+                    </div>
+                    <div class="mt-2 small d-flex gap-3">
+                      <span>Active Borrows: <strong id="prevActiveBorrows">0</strong> / <span id="prevMaxQuota">3</span></span>
+                      <span>Quota Status: <strong id="prevQuotaStatus" class="text-success">Available</strong></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 3: Loan Policy & Due Date Calculation -->
+                <div class="row g-2 mb-4 bg-light p-3 rounded border">
+                  <div class="col-6">
+                    <span class="text-muted small d-block">Loan Duration</span>
+                    <strong class="text-dark" id="displayLoanDuration">7 Days</strong>
+                  </div>
+                  <div class="col-6 text-end">
+                    <span class="text-muted small d-block">Calculated Due Date</span>
+                    <strong class="text-primary fs-6" id="displayDueDate">-</strong>
+                  </div>
+                </div>
+
+                <div class="d-grid">
+                  <button type="submit" class="btn btn-primary" id="submitBorrowBtn">
+                    <i class="fa-solid fa-hand-holding-hand me-2"></i>Issue Book Loan
+                  </button>
+                </div>
+              </form>
+              <div id="borrowMessage" class="mt-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Loan Policy & Quick Stats Cards -->
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm mb-3">
+            <div class="card-header bg-white border-bottom py-3">
+              <span class="fw-bold fs-6 text-dark"><i class="fa-solid fa-shield-halved text-info me-2"></i>Library Borrowing Policy</span>
+            </div>
+            <div class="card-body p-3">
+              <ul class="list-unstyled mb-0 small">
+                <li class="mb-2 d-flex align-items-center">
+                  <i class="fa-solid fa-circle-check text-success me-2"></i>
+                  <span>Standard borrowing period is <strong id="policyLoanDays">Loading</strong> per loan.</span>
+                </li>
+                <li class="mb-2 d-flex align-items-center">
+                  <i class="fa-solid fa-circle-check text-success me-2"></i>
+                  <span>Maximum active loans per member: <strong id="policyMaxLoans">Loading</strong> simultaneously.</span>
+                </li>
+                <li class="mb-2 d-flex align-items-center">
+                  <i class="fa-solid fa-circle-check text-success me-2"></i>
+                  <span>Overdue books incur a fine of <strong id="policyFineRate">Loading</strong> per late day.</span>
+                </li>
+                <li class="d-flex align-items-center">
+                  <i class="fa-solid fa-circle-exclamation text-warning me-2"></i>
+                  <span>Reserved copies can only be issued to the reserving member.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+              <span class="fw-bold fs-6 text-dark"><i class="fa-solid fa-users text-primary me-2"></i>Active Borrowers Summary</span>
+              <span class="badge bg-primary rounded-pill" id="activeBorrowersCount">0</span>
+            </div>
+            <div class="card-body p-0 table-responsive" style="max-height: 250px;">
+              <table class="table table-sm table-hover align-middle mb-0" id="borrowDashboardTable">
+                <thead class="table-light small">
+                  <tr>
+                    <th class="ps-3">Member</th>
+                    <th>Books</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="4" class="text-center py-3 text-muted">Loading active loans...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Borrow History Table -->
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span class="fw-bold fs-6 text-dark"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Recent Borrowing Transactions</span>
+          <div class="d-flex gap-2">
+            <input type="text" id="borrowHistorySearch" class="form-control form-control-sm" placeholder="Filter loans..." style="max-width: 200px;">
+            <button class="btn btn-sm btn-outline-secondary" id="refreshHistoryBtn"><i class="fa-solid fa-arrows-rotate"></i></button>
+          </div>
+        </div>
+        <div class="card-body p-0 table-responsive">
+          <table class="table table-hover align-middle mb-0" id="borrowHistoryTable">
+            <thead class="table-light text-secondary small text-uppercase">
+              <tr>
+                <th class="ps-3" style="width: 100px;">Loan ID</th>
+                <th>Member</th>
+                <th>Book Title</th>
+                <th>Barcode</th>
+                <th>Borrow Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th class="text-end pe-3">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="8" class="text-center py-4 text-muted"><i class="fa-solid fa-spinner fa-spin me-2"></i>Loading borrow records...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Borrow Confirmation Slip Modal -->
+  <div class="modal fade" id="borrowConfirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title fs-6 fw-bold"><i class="fa-solid fa-circle-check me-2"></i>Borrowing Confirmation</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="borrowReceiptPrintArea">
+          <div class="text-center mb-3">
+            <h6 class="fw-bold mb-0">Library Loan Confirmation</h6>
+            <small class="text-muted">Official Circulation Issue Slip</small>
+          </div>
+          <div class="p-3 bg-light rounded border small">
+            <div class="row g-2">
+              <div class="col-5 text-muted">Loan ID:</div>
+              <div class="col-7 text-end fw-bold font-monospace" id="confBorrowId">-</div>
+              <div class="col-5 text-muted">Member:</div>
+              <div class="col-7 text-end fw-semibold" id="confMemberName">-</div>
+              <div class="col-5 text-muted">Member Code:</div>
+              <div class="col-7 text-end font-monospace" id="confMemberCode">-</div>
+              <div class="col-5 text-muted">Book Title:</div>
+              <div class="col-7 text-end fw-semibold" id="confBookTitle">-</div>
+              <div class="col-5 text-muted">Copy Barcode:</div>
+              <div class="col-7 text-end font-monospace" id="confBarcode">-</div>
+              <div class="col-5 text-muted">Borrow Date:</div>
+              <div class="col-7 text-end" id="confBorrowDate">-</div>
+              <div class="col-5 text-muted">Due Date:</div>
+              <div class="col-7 text-end fw-bold text-primary" id="confDueDate">-</div>
+              <div class="col-5 text-muted">Issued By:</div>
+              <div class="col-7 text-end" id="confLibrarian">-</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-outline-primary btn-sm" onclick="window.print()">
+            <i class="fa-solid fa-print me-1"></i>Print Label
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/borrow.js"></script>
+</body>
+</html>

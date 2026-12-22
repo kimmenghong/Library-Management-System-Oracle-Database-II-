@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Library Reports & Business Intelligence - Advanced Library Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="library-logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page reports-page">
+  <div class="d-flex" id="appShell">
+    <!-- Dynamic Sidebar -->
+    <aside class="sidebar bg-dark text-white p-3">
+      <div class="sidebar-brand mb-4">
+        <div class="brand-mark" aria-hidden="true"><img src="library-logo.png" alt=""></div>
+        <div>
+          <h3 class="mb-0 fs-5 fw-bold">Library</h3>
+          <span class="text-muted small">Control Desk</span>
+        </div>
+      </div>
+      <nav class="nav flex-column sidebar-nav"></nav>
+      <p class="project-credit">Developed by <strong>KIM MENG HONG</strong></p>
+    </aside>
+
+    <main class="main-content p-4 flex-grow-1">
+      <header class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+          <p class="text-uppercase text-primary fw-semibold small mb-1">Library reporting</p>
+          <h1 class="h3 fw-semibold mb-1">Reports &amp; exports</h1>
+          <p class="text-secondary small mb-0">Review current library records and prepare clear reports for presentation.</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="notification-bell-btn" id="notificationBell" aria-label="Notifications"></button>
+          <button id="logoutBtn" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-right-from-bracket me-1"></i>Logout</button>
+        </div>
+      </header>
+
+      <section class="mb-4" aria-labelledby="institutionalReportsTitle">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+          <div><h2 class="h5 fw-semibold mb-1" id="institutionalReportsTitle">Library reports</h2><p class="text-secondary small mb-0">Live information from the library database.</p></div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <article class="card border-0 shadow-sm h-100 report-feature-card">
+              <div class="card-body p-4 d-flex flex-column flex-sm-row gap-3 align-items-sm-center">
+                <div class="report-feature-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+                <div class="flex-grow-1"><h3 class="h5 fw-bold mb-1">Category Count Report</h3><p class="text-secondary small mb-0">Shows the total number of registered categories and the title and copy counts for each.</p></div>
+                <div class="d-flex gap-2 flex-wrap"><button type="button" class="btn btn-outline-primary btn-sm" data-preview-report="category-report"><i class="fa-solid fa-eye me-1"></i>Preview Report</button><button type="button" class="btn btn-primary btn-sm" data-download-report="category-report"><i class="fa-solid fa-file-pdf me-1"></i>Download PDF</button><button type="button" class="btn btn-outline-success btn-sm" data-export-report="category-report"><i class="fa-solid fa-file-excel me-1"></i>Export Excel</button></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <article class="card border-0 shadow-sm h-100 report-feature-card">
+              <div class="card-body p-4 d-flex flex-column flex-sm-row gap-3 align-items-sm-center">
+                <div class="report-feature-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></div>
+                <div class="flex-grow-1"><h3 class="h5 fw-bold mb-1">Complete Book Inventory Report</h3><p class="text-secondary small mb-0">Every registered title with author, category, bibliographic data, copy counts and shelf location.</p></div>
+                <div class="d-flex gap-2 flex-wrap"><button type="button" class="btn btn-outline-primary btn-sm" data-preview-report="inventory-report"><i class="fa-solid fa-eye me-1"></i>Preview Report</button><button type="button" class="btn btn-primary btn-sm" data-download-report="inventory-report"><i class="fa-solid fa-file-pdf me-1"></i>Download PDF</button></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Additional report types -->
+      <section class="reports-more-section mb-4" aria-labelledby="otherReportsTitle">
+        <div class="d-flex justify-content-between align-items-center mb-2"><h2 class="h6 fw-semibold mb-0" id="otherReportsTitle">Other reports</h2><span class="small text-secondary">Select a report to view its records</span></div>
+        <div class="row g-3">
+        <div class="col-6 col-md-4 col-xl-3">
+          <button type="button" class="btn btn-outline-primary w-100 p-2 text-start report-selector-btn" data-report="category-report">
+            <i class="fa-solid fa-layer-group d-block fs-5 mb-1"></i>
+            <span class="small fw-bold d-block">Category Count</span>
+            <small class="text-muted">Titles and copies by category</small>
+          </button>
+        </div>
+        <div class="col-6 col-md-4 col-xl-3">
+          <button type="button" class="btn btn-outline-primary w-100 p-2 text-start report-selector-btn" data-report="book-stock">
+            <i class="fa-solid fa-boxes-stacked d-block fs-5 mb-1"></i>
+            <span class="small fw-bold d-block">Book Stock</span>
+            <small class="text-muted">Inventory copies</small>
+          </button>
+        </div>
+        <div class="col-6 col-md-4 col-xl-3">
+          <button type="button" class="btn btn-outline-primary w-100 p-2 text-start report-selector-btn" data-report="members">
+            <i class="fa-solid fa-users d-block fs-5 mb-1"></i>
+            <span class="small fw-bold d-block">Member Directory</span>
+            <small class="text-muted">Member registration</small>
+          </button>
+        </div>
+        <div class="col-6 col-md-4 col-xl-3">
+          <button type="button" class="btn btn-outline-primary w-100 p-2 text-start report-selector-btn" data-report="borrowing">
+            <i class="fa-solid fa-hand-holding-hand d-block fs-5 mb-1"></i>
+            <span class="small fw-bold d-block">Borrowing Loans</span>
+            <small class="text-muted">Circulation issues</small>
+          </button>
+        </div>
+        <div class="col-6 col-md-4 col-xl-3">
+          <button type="button" class="btn btn-outline-primary w-100 p-2 text-start report-selector-btn" data-report="returns">
+            <i class="fa-solid fa-rotate-left d-block fs-5 mb-1"></i>
+            <span class="small fw-bold d-block">Book Returns</span>
+            <small class="text-muted">Settled loans & checks</small>
+          </button>
+        </div>
+        <div class="col-6 col-md-4 col-xl-3">
+          <button type="button" class="btn btn-outline-primary w-100 p-2 text-start report-selector-btn" data-report="overdue">
+            <i class="fa-solid fa-triangle-exclamation d-block fs-5 mb-1 text-danger"></i>
+            <span class="small fw-bold d-block text-danger">Overdue Books</span>
+            <small class="text-muted">Late return audits</small>
+          </button>
+        </div>
+        <div class="col-6 col-md-4 col-xl-3">
+          <button type="button" class="btn btn-outline-primary w-100 p-2 text-start report-selector-btn" data-report="unpaid-fines">
+            <i class="fa-solid fa-file-invoice-dollar d-block fs-5 mb-1 text-danger"></i>
+            <span class="small fw-bold d-block text-danger">Unpaid Fines</span>
+            <small class="text-muted">Open receivables</small>
+          </button>
+        </div>
+        <div class="col-6 col-md-4 col-xl-3">
+          <button type="button" class="btn btn-outline-primary w-100 p-2 text-start report-selector-btn" data-report="payment-collection">
+            <i class="fa-solid fa-cash-register d-block fs-5 mb-1 text-success"></i>
+            <span class="small fw-bold d-block text-success">Payment Collection</span>
+            <small class="text-muted">Settled revenues</small>
+          </button>
+        </div>
+        <div class="col-6 col-md-4 col-xl-3">
+          <button type="button" class="btn btn-outline-primary w-100 p-2 text-start report-selector-btn" data-report="reservations">
+            <i class="fa-solid fa-bookmark d-block fs-5 mb-1 text-info"></i>
+            <span class="small fw-bold d-block">Reservations</span>
+            <small class="text-muted">Request holds</small>
+          </button>
+        </div>
+        <div class="col-6 col-md-4 col-xl-3">
+          <button type="button" class="btn btn-outline-primary w-100 p-2 text-start report-selector-btn" data-report="monthly-activity">
+            <i class="fa-solid fa-chart-simple d-block fs-5 mb-1"></i>
+            <span class="small fw-bold d-block">Monthly Activity</span>
+            <small class="text-muted">Trends & analytics</small>
+          </button>
+        </div>
+        </div>
+      </section>
+
+      <!-- Filter & Export Controls Card -->
+      <div class="card border-0 shadow-sm mb-4 reports-toolbar-card">
+        <div class="card-body p-3">
+          <div class="row g-2 align-items-center">
+            <div class="col-md-2" id="filterStartDateCol">
+              <label class="form-label small fw-semibold mb-1 text-muted">From Date</label>
+              <input type="date" id="reportStartDate" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-2" id="filterEndDateCol">
+              <label class="form-label small fw-semibold mb-1 text-muted">To Date</label>
+              <input type="date" id="reportEndDate" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-2" id="filterStatusCol">
+              <label class="form-label small fw-semibold mb-1 text-muted">Status</label>
+              <select id="reportStatusFilter" class="form-select form-select-sm">
+                <option value="ALL">All Statuses</option>
+              </select>
+            </div>
+            <div class="col-md-2" id="filterCategoryCol">
+              <label class="form-label small fw-semibold mb-1 text-muted">Category</label>
+              <select id="reportCategoryFilter" class="form-select form-select-sm">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+            <div class="col-md-4 pt-3 d-flex gap-2 justify-content-md-end flex-wrap reports-toolbar-actions">
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="applyReportFilterBtn">
+                <i class="fa-solid fa-filter me-1"></i>Apply Filters
+              </button>
+              <button type="button" class="btn btn-sm btn-danger px-3" id="downloadPdfBtn" data-permission="EXPORT_REPORTS">
+                <i class="fa-solid fa-file-pdf me-1"></i>Download PDF
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-dark px-3" id="printReportBtn"><i class="fa-solid fa-print me-1"></i>Print Preview</button>
+              <button type="button" class="btn btn-sm btn-success px-3" id="downloadCsvBtn" data-permission="EXPORT_REPORTS">
+                <i class="fa-solid fa-file-excel me-1"></i>Export Excel
+              </button>
+            </div>
+          </div>
+          <div id="reportMessage" class="mt-2"></div>
+        </div>
+      </div>
+
+      <!-- Report Preview Table Card -->
+      <div class="card border-0 shadow-sm" id="reportPreviewCard">
+        <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h5 class="fw-bold mb-0 text-dark" id="previewReportTitle">Book Stock Report</h5>
+            <small class="text-muted" id="previewReportSubtitle">Generated from Oracle Database on Live Query</small>
+          </div>
+          <span class="badge bg-light text-dark border px-3 py-2 font-monospace" id="previewRecordCount">0 records</span>
+        </div>
+        <div class="px-3 pt-3" id="previewReportSummary" hidden></div>
+        <div class="card-body p-0 table-responsive">
+          <table class="table table-hover align-middle mb-0" id="previewReportTable">
+            <thead class="table-light text-secondary small text-uppercase" id="previewReportThead">
+              <tr><th class="ps-3">Loading Columns...</th></tr>
+            </thead>
+            <tbody id="previewReportTbody">
+              <tr><td class="text-center py-5 text-muted"><i class="fa-solid fa-spinner fa-spin me-2"></i>Loading live Oracle report...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/reports.js"></script>
+  <style>
+    .reports-page { --reports-ink:#142b49; --reports-muted:#64748b; }
+    .reports-page .main-content { background:#f4f7fb; }
+    .reports-page h1, .reports-page h2, .reports-page h3, .reports-page h5 { color:var(--reports-ink); letter-spacing:-.025em; }
+    .reports-page p, .reports-page small, .reports-page label { font-weight:400; }
+    .reports-page .fw-bold { font-weight:600 !important; }
+    .report-feature-card { border:1px solid #e2e8f0 !important; border-radius:1rem; overflow:hidden; transition:transform .18s ease,box-shadow .18s ease; }
+    .report-feature-card:hover { transform:translateY(-2px); box-shadow:0 12px 28px rgba(15,36,64,.09) !important; }
+    .report-feature-card .card-body { min-height:154px; }
+    .report-feature-card h3 { font-size:1.12rem; }
+    .report-feature-card p { max-width:34rem; line-height:1.55; color:var(--reports-muted) !important; }
+    .report-feature-card .btn { white-space:nowrap; font-weight:500; }
+    .report-feature-icon { display:grid; place-items:center; width:54px; height:54px; flex:0 0 54px; border-radius:14px; background:#edf3fb; color:#173b68; font-size:1.3rem; }
+    .reports-more-section { padding:1.15rem; background:#fff; border:1px solid #e4eaf2; border-radius:1rem; }
+    .report-selector-btn { min-height:92px; padding: .85rem !important; border-color:#e0e7f0; border-radius:.8rem; background:#fff; transition:all .16s ease; }
+    .report-selector-btn:hover { transform:translateY(-1px); box-shadow:0 6px 16px rgba(15,36,64,.08); }
+    .report-selector-btn.active { color:#fff; background:#173b68; border-color:#173b68; box-shadow:0 5px 14px rgba(23,59,104,.16); }
+    .report-selector-btn.active small, .report-selector-btn.active .text-muted { color:#dbeafe !important; }
+    .report-selector-btn small { display:block; line-height:1.35; margin-top:.2rem; }
+    .reports-toolbar-card, #reportPreviewCard { border:1px solid #e3e9f1 !important; border-radius:1rem; overflow:hidden; }
+    .reports-toolbar-actions .btn { min-height:40px; white-space:nowrap; font-weight:500; }
+    .reports-page .form-control, .reports-page .form-select { min-height:38px; border-color:#dbe3ed; }
+    #reportPreviewCard .card-header { background:#fff; }
+    #previewReportTable thead th { color:#516176; font-size:.76rem; letter-spacing:.045em; font-weight:600; }
+    #previewReportTable tbody td { color:#26364a; font-size:.91rem; font-weight:400; }
+    #previewReportSummary .rounded-3 { background:#f7f9fc !important; border-color:#e2e8f0 !important; }
+    @media (max-width:767.98px) {
+      .report-feature-card .card-body { align-items:flex-start !important; }
+      .report-feature-card .card-body > div:last-child { width:100%; }
+      .reports-toolbar-actions { justify-content:flex-start !important; }
+      .reports-toolbar-actions .btn { flex:1 1 42%; }
+      .reports-more-section { padding:.8rem; }
+    }
+    @media print {
+      @page { size:landscape; margin:12mm; }
+      body { color:#111827 !important; background:#fff !important; font-family:Arial,Helvetica,sans-serif !important; }
+      .sidebar, .main-content > header, .main-content > section, .main-content > .row, .main-content > .card:not(#reportPreviewCard) { display:none !important; }
+      #appShell, .main-content { display:block !important; width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important; }
+      #reportPreviewCard { display:block !important; width:100% !important; margin:0 !important; position:static !important; }
+      #reportPreviewCard .card-header { padding:0 0 8pt !important; border-bottom:1px solid #cbd5e1 !important; }
+      #reportPreviewCard .card-body { padding:0 !important; }
+      #reportPreviewCard .table-responsive { overflow:visible !important; }
+      #previewReportTable { width:100% !important; table-layout:auto !important; font-size:8pt !important; }
+      #previewReportTable th, #previewReportTable td { padding:4pt 5pt !important; color:#111827 !important; white-space:normal !important; overflow-wrap:anywhere !important; vertical-align:top !important; }
+      #previewReportTable th { background:#eef2f7 !important; font-weight:700 !important; }
+      #previewReportTable thead { display:table-header-group; }
+      #previewReportTable tr { break-inside:avoid; }
+      #reportPreviewCard, .card { box-shadow:none !important; border:0 !important; }
+    }
+  </style>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard - Advanced Library Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="library-logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page admin-page">
+  <div class="d-flex" id="appShell">
+    <!-- Categorized Sidebar -->
+    <aside class="sidebar bg-dark text-white p-3">
+      <div class="sidebar-brand mb-4">
+        <div class="brand-mark" aria-hidden="true"><img src="library-logo.png" alt=""></div>
+        <div>
+          <h3 class="mb-0 fs-5 fw-bold">Library</h3>
+          <span class="text-muted small">Control Desk</span>
+        </div>
+      </div>
+      <nav class="nav flex-column sidebar-nav"></nav>
+      <p class="project-credit">Developed by <strong>KIM MENG HONG</strong></p>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="main-content dashboard-content p-4 flex-grow-1">
+      <header class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+          <p class="text-uppercase text-primary fw-bold small mb-1" id="dashboardEyebrow">Library Intelligence Desk</p>
+          <h1 class="h3 fw-bold mb-1" id="dashboardTitle">System Overview & Analytics</h1>
+          <p class="text-secondary small mb-0" id="dashboardSubtitle">Real-time circulation metrics, catalog distribution, and member activity.</p>
+        </div>
+        <div class="d-flex align-items-center justify-content-end flex-wrap gap-2">
+          <div class="position-relative">
+            <button type="button" class="notification-bell-btn" id="notificationBell" aria-label="Notifications"></button>
+          </div>
+          <span class="badge bg-secondary-subtle text-secondary border px-2 py-1" id="databaseHealthBadge" role="status" aria-live="polite">
+            <i class="fa-solid fa-circle-notch fa-spin me-1 small"></i>Checking Oracle
+          </span>
+          <button id="logoutBtn" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-right-from-bracket me-1"></i>Logout</button>
+        </div>
+      </header>
+
+      <section id="staffDashboard" class="d-none" aria-label="Staff operations dashboard">
+        <div class="staff-dashboard-metrics mb-4">
+          <div class="metric-card-clean tone-green">
+            <div class="metric-card-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+            <div class="metric-card-info"><div class="metric-card-label">Available Copies</div><div class="metric-card-value" id="staffAvailableCopies">-</div></div>
+          </div>
+          <div class="metric-card-clean tone-indigo">
+            <div class="metric-card-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+            <div class="metric-card-info"><div class="metric-card-label">Currently Borrowed</div><div class="metric-card-value" id="staffCurrentlyBorrowed">-</div></div>
+          </div>
+          <div class="metric-card-clean tone-red">
+            <div class="metric-card-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <div class="metric-card-info"><div class="metric-card-label">Overdue Books</div><div class="metric-card-value" id="staffOverdueBooks">-</div></div>
+          </div>
+          <div class="metric-card-clean tone-blue">
+            <div class="metric-card-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+            <div class="metric-card-info"><div class="metric-card-label">Borrowed Today</div><div class="metric-card-value" id="staffBorrowedToday">-</div></div>
+          </div>
+          <div class="metric-card-clean tone-teal">
+            <div class="metric-card-icon"><i class="fa-solid fa-rotate-left"></i></div>
+            <div class="metric-card-info"><div class="metric-card-label">Returned Today</div><div class="metric-card-value" id="staffReturnedToday">-</div></div>
+          </div>
+          <div class="metric-card-clean tone-amber" data-permission="VIEW_RESERVATIONS">
+            <div class="metric-card-icon"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="metric-card-info"><div class="metric-card-label">Pending Reservations</div><div class="metric-card-value" id="staffPendingReservations">-</div></div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm p-3 mb-4">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <span class="small fw-bold text-muted text-uppercase"><i class="fa-solid fa-bolt text-warning me-1"></i>Daily Operations</span>
+            <div class="d-flex gap-2 flex-wrap">
+              <a href="borrow.html" class="btn btn-primary btn-sm d-none" data-permission="BORROW_BOOK"><i class="fa-solid fa-hand-holding-hand me-1"></i>Borrow Book</a>
+              <a href="return.html" class="btn btn-outline-success btn-sm d-none" data-permission="RETURN_BOOK"><i class="fa-solid fa-rotate-left me-1"></i>Return Book</a>
+              <a href="barcode.html" class="btn btn-outline-secondary btn-sm d-none" data-permission="BARCODE_SEARCH"><i class="fa-solid fa-barcode me-1"></i>Scan Barcode</a>
+              <a href="reservations.html" class="btn btn-outline-info btn-sm d-none" data-permission="VIEW_RESERVATIONS"><i class="fa-solid fa-calendar-check me-1"></i>Reservations</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4 d-none" data-permission="BARCODE_SEARCH">
+          <div class="card-body">
+            <form id="staffQuickBarcodeForm" class="d-flex flex-wrap gap-2">
+              <label for="staffQuickBarcode" class="visually-hidden">Scan a barcode</label>
+              <div class="input-group flex-grow-1">
+                <span class="input-group-text bg-light"><i class="fa-solid fa-barcode text-muted"></i></span>
+                <input id="staffQuickBarcode" class="form-control" autocomplete="off" placeholder="Scan or enter a book barcode">
+                <button class="btn btn-outline-primary" type="submit" id="staffQuickBarcodeButton">Look up</button>
+              </div>
+            </form>
+            <div id="staffQuickBarcodeResult" class="small mt-2" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-lg-6 d-none" data-permission="RETURN_BOOK">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-header bg-white d-flex justify-content-between align-items-center"><h2 class="h6 mb-0">Books Due Today</h2><a href="return.html" class="small">Open Return Desk</a></div>
+              <div class="table-responsive"><table class="table table-sm table-hover align-middle mb-0"><thead><tr><th>Member</th><th>Book</th><th>Barcode</th><th>Due</th></tr></thead><tbody id="staffDueToday"><tr><td colspan="4" class="text-center text-muted py-3">Loading...</td></tr></tbody></table></div>
+            </div>
+          </div>
+          <div class="col-lg-6 d-none" data-permission="RETURN_BOOK">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-header bg-white d-flex justify-content-between align-items-center"><h2 class="h6 mb-0">Overdue Follow-up</h2><a href="return.html" class="small">Open Return Desk</a></div>
+              <div class="table-responsive"><table class="table table-sm table-hover align-middle mb-0"><thead><tr><th>Member</th><th>Book</th><th>Barcode</th><th>Late</th></tr></thead><tbody id="staffOverdueList"><tr><td colspan="4" class="text-center text-muted py-3">Loading...</td></tr></tbody></table></div>
+            </div>
+          </div>
+          <div class="col-12 d-none" data-permission="VIEW_RESERVATIONS">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white d-flex justify-content-between align-items-center"><h2 class="h6 mb-0">Pending Reservation Requests</h2><a href="reservations.html" class="small">View All</a></div>
+              <div class="table-responsive"><table class="table table-sm table-hover align-middle mb-0"><thead><tr><th>Member</th><th>Book</th><th>Requested</th><th>Expires</th></tr></thead><tbody id="staffPendingReservationsList"><tr><td colspan="4" class="text-center text-muted py-3">Loading...</td></tr></tbody></table></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-lg-6 d-none" data-permission="BORROW_BOOK">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-header bg-white d-flex justify-content-between align-items-center"><h2 class="h6 mb-0">Recent Borrowing Transactions</h2><a href="borrow.html" class="small">View All</a></div>
+              <div class="table-responsive"><table class="table table-sm table-hover align-middle mb-0"><thead><tr><th>Member</th><th>Book</th><th>Barcode</th><th>Borrowed</th></tr></thead><tbody id="staffRecentBorrows"><tr><td colspan="4" class="text-center text-muted py-3">Loading...</td></tr></tbody></table></div>
+            </div>
+          </div>
+          <div class="col-lg-6 d-none" data-permission="RETURN_BOOK">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-header bg-white d-flex justify-content-between align-items-center"><h2 class="h6 mb-0">Recent Return Transactions</h2><a href="return.html" class="small">View All</a></div>
+              <div class="table-responsive"><table class="table table-sm table-hover align-middle mb-0"><thead><tr><th>Member</th><th>Book</th><th>Barcode</th><th>Returned</th></tr></thead><tbody id="staffRecentReturns"><tr><td colspan="4" class="text-center text-muted py-3">Loading...</td></tr></tbody></table></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 Key Metrics in a Balanced 4x2 Responsive Grid -->
+      <section class="dashboard-metrics-8" id="dashboardMetricsGrid" data-admin-dashboard>
+        <!-- 1. Total Books -->
+        <div class="metric-card-clean tone-blue">
+          <div class="metric-card-icon"><i class="fa-solid fa-book"></i></div>
+          <div class="metric-card-info">
+            <div class="metric-card-label">Total Books</div>
+            <div class="metric-card-value" id="valTotalBooks">0</div>
+            <div class="metric-card-detail">Catalog titles</div>
+          </div>
+        </div>
+
+        <!-- 2. Available Book Copies -->
+        <div class="metric-card-clean tone-green">
+          <div class="metric-card-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+          <div class="metric-card-info">
+            <div class="metric-card-label">Available Copies</div>
+            <div class="metric-card-value" id="valAvailableCopies">0</div>
+            <div class="metric-card-detail">Ready on shelves</div>
+          </div>
+        </div>
+
+        <!-- 3. Currently Borrowed -->
+        <div class="metric-card-clean tone-indigo">
+          <div class="metric-card-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+          <div class="metric-card-info">
+            <div class="metric-card-label">Currently Borrowed</div>
+            <div class="metric-card-value" id="valBorrowedBooks">0</div>
+            <div class="metric-card-detail">Active loans</div>
+          </div>
+        </div>
+
+        <!-- 4. Returned Books -->
+        <div class="metric-card-clean tone-teal">
+          <div class="metric-card-icon"><i class="fa-solid fa-rotate-left"></i></div>
+          <div class="metric-card-info">
+            <div class="metric-card-label">Returned Books</div>
+            <div class="metric-card-value" id="valReturnedBooks">0</div>
+            <div class="metric-card-detail">Completed returns</div>
+          </div>
+        </div>
+
+        <!-- 5. Total Members -->
+        <div class="metric-card-clean tone-purple">
+          <div class="metric-card-icon"><i class="fa-solid fa-users"></i></div>
+          <div class="metric-card-info">
+            <div class="metric-card-label">Total Members</div>
+            <div class="metric-card-value" id="valTotalMembers">0</div>
+            <div class="metric-card-detail">Registered members</div>
+          </div>
+        </div>
+
+        <!-- 6. Overdue Books -->
+        <div class="metric-card-clean tone-red">
+          <div class="metric-card-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <div class="metric-card-info">
+            <div class="metric-card-label">Overdue Books</div>
+            <div class="metric-card-value text-danger" id="valOverdueBooks">0</div>
+            <div class="metric-card-detail">Past due loans</div>
+          </div>
+        </div>
+
+        <!-- 7. Unpaid Fines -->
+        <div class="metric-card-clean tone-amber">
+          <div class="metric-card-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+          <div class="metric-card-info">
+            <div class="metric-card-label">Unpaid Fines</div>
+            <div class="metric-card-value text-warning-emphasis" id="valUnpaidFines">$0.00</div>
+            <div class="metric-card-detail" id="valUnpaidFinesCount">0 fines open</div>
+          </div>
+        </div>
+
+        <!-- 8. Pending Reservations -->
+        <div class="metric-card-clean tone-slate">
+          <div class="metric-card-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <div class="metric-card-info">
+            <div class="metric-card-label">Pending Reservations</div>
+            <div class="metric-card-value" id="valPendingRes">0</div>
+            <div class="metric-card-detail">Awaiting review</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Action Command Bar -->
+      <section class="card border-0 shadow-sm p-3 mb-4" data-admin-dashboard>
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <span class="small fw-bold text-muted text-uppercase"><i class="fa-solid fa-bolt text-warning me-1"></i>Quick Actions</span>
+          <div class="d-flex gap-2 flex-wrap">
+            <a href="borrow.html" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-plus me-1"></i>New Borrow</a>
+            <a href="return.html" class="btn btn-outline-success btn-sm"><i class="fa-solid fa-rotate-left me-1"></i>Return Book</a>
+            <a href="reservations.html" class="btn btn-outline-info btn-sm"><i class="fa-solid fa-calendar-check me-1"></i>Reservations</a>
+            <a href="barcode.html" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-barcode me-1"></i>Scan Barcode</a>
+            <a href="reports.html" class="btn btn-outline-dark btn-sm" data-admin-only><i class="fa-solid fa-file-export me-1"></i>Generate Reports</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics Section (Bar Chart & Doughnut Chart) -->
+      <div class="row g-3 mb-4" data-admin-dashboard>
+        <!-- Monthly Trends Bar Chart -->
+        <div class="col-lg-8">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-0 pt-3 pb-0 d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="card-title fs-6 fw-bold mb-0">Monthly Borrowing & Returning Trends</h5>
+                <span class="text-muted small">Circulation volume over the past 6 months</span>
+              </div>
+              <span class="badge bg-light text-dark border"><i class="fa-solid fa-chart-column text-primary me-1"></i>Bar Chart</span>
+            </div>
+            <div class="card-body">
+              <div style="height: 280px; position: relative;">
+                <canvas id="monthlyTrendsChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Books by Category Doughnut Chart -->
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-0 pt-3 pb-0 d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="card-title fs-6 fw-bold mb-0">Books by Category</h5>
+                <span class="text-muted small">Catalog volume breakdown</span>
+              </div>
+              <span class="badge bg-light text-dark border"><i class="fa-solid fa-chart-pie text-success me-1"></i>Doughnut</span>
+            </div>
+            <div class="card-body d-flex align-items-center justify-content-center">
+              <div style="height: 260px; width: 100%; position: relative;">
+                <canvas id="categoryDoughnutChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top 5 Most Borrowed Books & Recent Notifications -->
+      <div class="row g-3 mb-4" data-admin-dashboard>
+        <!-- Top 5 Most Borrowed Books -->
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-0 pt-3 pb-2 d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="card-title fs-6 fw-bold mb-0"><i class="fa-solid fa-fire text-danger me-1"></i>Top 5 Most Borrowed Books</h5>
+                <span class="text-muted small">Most popular titles in the library</span>
+              </div>
+              <a href="books.html" class="small text-decoration-none">View All Books <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="topBooksTable">
+                  <thead>
+                    <tr>
+                      <th style="width: 45px;">#</th>
+                      <th>Title & Author</th>
+                      <th>Category</th>
+                      <th>Available</th>
+                      <th class="text-end">Loans</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td colspan="5" class="text-center py-3 text-muted">Loading top books...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent System Notifications -->
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-0 pt-3 pb-2 d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="card-title fs-6 fw-bold mb-0"><i class="fa-solid fa-bell text-primary me-1"></i>Recent System Notifications</h5>
+                <span class="text-muted small">Alerts, overdue loans & stock warnings</span>
+              </div>
+              <span class="badge bg-primary-subtle text-primary" id="dashboardNotifCount">0 Unread</span>
+            </div>
+            <div class="card-body p-0">
+              <div class="notif-list" id="dashboardNotifList" style="max-height: 280px; overflow-y: auto;">
+                <div class="p-3 text-center text-muted small">Loading notifications...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Library Transactions (Combined Borrow, Return, Reservation, Payment) -->
+      <div class="card border-0 shadow-sm mb-4" data-admin-dashboard>
+        <div class="card-header bg-white border-0 pt-3 pb-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h5 class="card-title fs-6 fw-bold mb-0"><i class="fa-solid fa-clock-rotate-left text-primary me-1"></i>Recent Library Transactions</h5>
+            <span class="text-muted small">Real-time log of borrowing, returns, reservations, and fine receipts</span>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="borrow.html" class="btn btn-outline-secondary btn-sm">Borrow Desk</a>
+            <a href="return.html" class="btn btn-outline-secondary btn-sm">Return Desk</a>
+            <a href="fines.html" class="btn btn-outline-secondary btn-sm">Payments</a>
+          </div>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="recentTransactionsTable">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>ID</th>
+                  <th>Member</th>
+                  <th>Book Title</th>
+                  <th>Barcode</th>
+                  <th>Date & Time</th>
+                  <th>Details</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="8" class="text-center py-4 text-muted"><i class="fa-solid fa-spinner fa-spin me-2"></i>Loading recent transactions...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

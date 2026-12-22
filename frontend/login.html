@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login - Library Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="library-logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-hero" id="authHero">
+    <div class="auth-hero-overlay"></div>
+
+    <section class="auth-content container">
+      <div class="auth-copy">
+        <div class="system-logo">
+          <span class="system-logo-mark"><img src="library-logo.png" alt=""></span>
+          <div>
+            <strong>Library</strong>
+            <small>Management System</small>
+          </div>
+        </div>
+
+        <p class="eyebrow auth-eyebrow">University Library Control Desk</p>
+        <h1>Manage books, members, barcodes, and returns with confidence.</h1>
+        <p class="auth-description">
+          A clean Oracle-powered library dashboard for borrowing, returning, reporting, and keeping every shelf organized.
+        </p>
+
+        <p class="auth-description">Developed by <strong>KIM MENG HONG</strong></p>
+
+        <div class="auth-feature-grid">
+          <div class="auth-feature">
+            <i class="fa-solid fa-barcode"></i>
+            <span>Barcode workflow</span>
+          </div>
+          <div class="auth-feature">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Shelf tracking</span>
+          </div>
+          <div class="auth-feature">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Live reports</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="login-card-shell">
+        <div class="login-card">
+          <div class="login-card-header">
+            <span class="login-icon"><i class="fa-solid fa-lock"></i></span>
+            <div>
+              <h2>Admin &amp; Staff Sign In</h2>
+              <p>Sign in with your Admin or Staff account to access the library desk.</p>
+            </div>
+          </div>
+
+          <form id="loginForm">
+            <div class="mb-3">
+              <label class="form-label" for="username">Username</label>
+              <div class="input-icon-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="username" class="form-control" placeholder="admin or staff" autocomplete="username" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="password">Password</label>
+              <div class="input-icon-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" class="form-control" placeholder="Enter password" autocomplete="current-password" required>
+                <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="login-meta">
+              <span><i class="fa-solid fa-shield-halved"></i> Secure staff access</span>
+              <span><i class="fa-solid fa-database"></i> Oracle DB</span>
+            </div>
+
+            <div class="text-end mb-3">
+              <button type="button" class="forgot-password-link" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">
+                Forgot Password?
+              </button>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 auth-submit">
+              <i class="fa-solid fa-key"></i>
+              Login
+            </button>
+          </form>
+
+          <div id="loginMessage" class="mt-3 text-danger"></div>
+          <div class="mt-3 pt-3 border-top text-center">
+            <a href="index.html" class="small text-decoration-none text-secondary">
+              <i class="fa-solid fa-arrow-left me-1"></i>Back to Public Library Homepage
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable forgot-password-dialog">
+      <div class="modal-content forgot-password-modal">
+        <div class="modal-header">
+          <div>
+            <p class="panel-kicker mb-1">Admin &amp; Staff Support</p>
+            <h5 class="modal-title">Forgot Password?</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="forgotPasswordForm">
+          <div class="modal-body">
+            <label class="form-label" for="resetIdentifier">Username or Email</label>
+            <div class="d-flex gap-2 mb-3">
+              <div class="input-icon-group flex-grow-1">
+                <i class="fa-solid fa-user-clock"></i>
+                <input type="text" id="resetIdentifier" class="form-control" placeholder="staff or staff@example.com" required>
+              </div>
+              <button type="button" id="sendOtpBtn" class="btn btn-outline-primary" style="white-space: nowrap;">
+                <i class="fa-solid fa-paper-plane me-1"></i> Send OTP
+              </button>
+            </div>
+
+            <!-- OTP Verification Group -->
+            <label class="form-label d-flex justify-content-between align-items-center" for="resetOtpCode">
+              <span>OTP Verification</span>
+              <span id="otpVerifiedBadge" class="badge bg-success text-white" style="display: none;"><i class="fa-solid fa-circle-check me-1"></i> OTP Verified</span>
+            </label>
+            <div class="d-flex gap-2 mb-3">
+              <div class="input-icon-group flex-grow-1">
+                <i class="fa-solid fa-shield-cat"></i>
+                <input type="text" id="resetOtpCode" class="form-control" placeholder="Enter 6-digit OTP code" maxlength="6" autocomplete="one-time-code">
+              </div>
+              <button type="button" id="verifyOtpBtn" class="btn btn-primary" style="white-space: nowrap;">
+                <i class="fa-solid fa-circle-check me-1"></i> Verify OTP
+              </button>
+            </div>
+
+            <!-- Password Fields (Initially Hidden until OTP Verified) -->
+            <div id="newPasswordGroup" style="display: none;">
+              <label class="form-label mt-2" for="resetNewPassword">New Password</label>
+              <div class="input-icon-group mb-3">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="resetNewPassword" class="form-control" placeholder="Enter new password" autocomplete="new-password">
+              </div>
+            </div>
+
+            <div id="confirmPasswordGroup" style="display: none;">
+              <label class="form-label" for="resetConfirmPassword">Confirm Password</label>
+              <div class="input-icon-group mb-3">
+                <i class="fa-solid fa-shield-halved"></i>
+                <input type="password" id="resetConfirmPassword" class="form-control" placeholder="Confirm new password" autocomplete="new-password">
+              </div>
+            </div>
+
+            <div id="forgotPasswordMessage" class="mt-3"></div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" id="resetPasswordBtn" class="btn btn-success" style="display: none;">
+              <i class="fa-solid fa-key me-1"></i> Reset Password
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

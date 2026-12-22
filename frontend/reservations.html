@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reservations - Advanced Library Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="library-logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+  <div class="d-flex" id="appShell">
+    <!-- Sidebar -->
+    <aside class="sidebar bg-dark text-white p-3">
+      <div class="sidebar-brand mb-4">
+        <div class="brand-mark" aria-hidden="true"><img src="library-logo.png" alt=""></div>
+        <div>
+          <h3 class="mb-0 fs-5 fw-bold">Library</h3>
+          <span class="text-muted small">Control Desk</span>
+        </div>
+      </div>
+      <nav class="nav flex-column sidebar-nav"></nav>
+      <p class="project-credit">Developed by <strong>KIM MENG HONG</strong></p>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content p-4 flex-grow-1">
+      <header class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+          <p class="text-uppercase text-primary fw-bold small mb-1">Library Operations</p>
+          <h1 class="h3 fw-bold mb-1">Book Reservation Management</h1>
+          <p class="text-secondary small mb-0">Manage member book hold requests, approvals, copy assignments, and fulfillment.</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="notification-bell-btn" id="notificationBell" aria-label="Notifications"></button>
+          <button id="logoutBtn" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-right-from-bracket me-1"></i>Logout</button>
+        </div>
+      </header>
+
+      <!-- 4 Stats Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="metric-card-clean tone-blue">
+            <div class="metric-card-icon"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="metric-card-info">
+              <div class="metric-card-label">Total Reservations</div>
+              <div class="metric-card-value" id="statTotalRes">0</div>
+              <div class="metric-card-detail">All hold requests</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="metric-card-clean tone-amber">
+            <div class="metric-card-icon"><i class="fa-solid fa-hourglass-start"></i></div>
+            <div class="metric-card-info">
+              <div class="metric-card-label">Pending Requests</div>
+              <div class="metric-card-value" id="statPendingRes">0</div>
+              <div class="metric-card-detail">Awaiting staff review</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="metric-card-clean tone-green">
+            <div class="metric-card-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="metric-card-info">
+              <div class="metric-card-label">Approved & Ready</div>
+              <div class="metric-card-value" id="statApprovedRes">0</div>
+              <div class="metric-card-detail">Copy held for member</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="metric-card-clean tone-teal">
+            <div class="metric-card-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+            <div class="metric-card-info">
+              <div class="metric-card-label">Completed Loans</div>
+              <div class="metric-card-value" id="statCompletedRes">0</div>
+              <div class="metric-card-detail">Borrowed by member</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action & Search Toolbar -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+          <div class="row g-3 align-items-center">
+            <div class="col-lg-5">
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                <input type="text" id="resSearchInput" class="form-control border-start-0 ps-0" placeholder="Search by Member Name, Member Code, Book Title, or ID...">
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <select id="resStatusFilter" class="form-select">
+                <option value="ALL">All Statuses</option>
+                <option value="PENDING" selected>Pending Review</option>
+                <option value="APPROVED">Approved & Active</option>
+                <option value="COMPLETED">Completed (Borrowed)</option>
+                <option value="CANCELLED">Cancelled</option>
+                <option value="REJECTED">Rejected</option>
+                <option value="EXPIRED">Expired</option>
+              </select>
+            </div>
+            <div class="col-sm-6 col-lg-4 d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-outline-secondary btn-sm" id="refreshResBtn">
+                <i class="fa-solid fa-rotate me-1"></i>Refresh
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" data-permission="ADD_RESERVATION" data-bs-toggle="modal" data-bs-target="#newReservationModal">
+                <i class="fa-solid fa-plus me-1"></i>New Reservation
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reservation Table -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="reservationsTable">
+              <thead>
+                <tr>
+                  <th>Res ID</th>
+                  <th>Member</th>
+                  <th>Book Title</th>
+                  <th>Requested Date</th>
+                  <th>Expiration Date</th>
+                  <th>Assigned Copy</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="8" class="text-center py-4 text-muted">
+                    <i class="fa-solid fa-spinner fa-spin me-2"></i>Loading reservations from Oracle Database...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card-footer bg-white d-flex justify-content-between align-items-center py-3" id="paginationBar">
+          <div class="small text-muted" id="paginationInfo">Showing 0 of 0 records</div>
+          <nav>
+            <ul class="pagination pagination-sm mb-0" id="paginationControls"></ul>
+          </nav>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- New Reservation Modal -->
+  <div class="modal fade" id="newReservationModal" data-permission="ADD_RESERVATION" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title fs-6 fw-bold"><i class="fa-solid fa-calendar-plus me-2"></i>Create Book Reservation</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="newReservationForm">
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label fw-semibold small" for="resMemberSelect">Select Member <span class="text-danger">*</span></label>
+              <select id="resMemberSelect" class="form-select" required>
+                <option value="">-- Choose Member --</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small" for="resBookSelect">Select Book to Reserve <span class="text-danger">*</span></label>
+              <select id="resBookSelect" class="form-select" required>
+                <option value="">-- Choose Book --</option>
+              </select>
+              <div class="form-text small" id="resBookStockNotice">Select a book to check available copies.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small" for="resNotesInput">Notes / Instructions (Optional)</label>
+              <textarea id="resNotesInput" class="form-control" rows="2" placeholder="e.g. Member requested reservation by telephone..."></textarea>
+            </div>
+            <div id="newReservationMsg" class="mt-2"></div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="submitResBtn"><i class="fa-solid fa-check me-1"></i>Submit Reservation</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Reservation Details Modal -->
+  <div class="modal fade" id="viewReservationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header">
+          <h5 class="modal-title fs-6 fw-bold"><i class="fa-solid fa-circle-info text-primary me-2"></i>Reservation Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="viewResBody">
+          <!-- Populated by JS -->
+        </div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/reservations.js"></script>
+</body>
+</html>

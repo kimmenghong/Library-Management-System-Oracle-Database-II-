@@ -1,0 +1,75 @@
+Advanced University Library — Public Homepage Review
+Date: 2026-12-02
+
+Implemented
+- Preserved navy/white branding, existing logo/favicon, hero heading/photo, navigation, sections, public-only account model.
+- Public body weight 400, navigation/buttons 500, headings 600; readable system font.
+- Shared responsive book cards, 2:3 portrait containers, contained complete covers, aligned metadata/actions, title-and-author fallback.
+- Latest Admin upload takes priority; fixed 18 Oracle cover references to verified existing local files.
+- Known seeded publisher placeholders (1006, 1010) use title-and-author fallback; later uploads remain supported.
+- Distinct locally hosted library reading-room photograph; license/source in frontend/assets/IMAGE-CREDITS.txt.
+- AI, computer, fantasy, history and science-fiction category icons; categories/counts remain live Oracle data.
+- Popular Books uses existing borrowing history, with centered compact layout for two titles.
+- Existing contact settings now insert missing text setting rows as needed; dynamic icons and Get Directions link.
+- Admin create/edit descriptions saved to Oracle; public description and metadata display; preserved desk/catalog buttons and category-related books.
+- Native keyboard-accessible search suggestions use existing Oracle search and submit to filtered catalog results.
+- Non-destructive description upgrade applied; database/Library_System.sql remains the only complete SQL file.
+
+Verified live
+- Connected schema ADVANCED_LIBRARY_MANAGEMENT, Oracle XE, 19 tables.
+- 24 titles, 68 available copies, 5 populated categories.
+- Two popular titles: book 1001 has 5 borrow records; book 1025 has 1. No borrowing records created.
+- localhost:4000 homepage, catalog, real-cover details, missing-cover details.
+- Chrome desktop 1440px, tablet 768px, mobile 390px: no horizontal overflow.
+- Computed cover ratio 2:3, object-fit contain, body 400, heading 600.
+- Actual local covers loaded after scrolling; logo/favicon paths preserved and no HTTP failures recorded.
+- AI category navigated to category_id=1005 and showed Reinforcement Learning Guide.
+- Pagination showed titles 13–24 of 24; newest sorting selected Enterprise Cloud Database Engineering first.
+- Dune search, native suggestion, Enter submission to catalog.html?search=Dune.
+- Public sign-in target opens existing login.html. No credential-based Admin or Staff login performed.
+- Browser recorded no JavaScript exceptions or HTTP error responses during checks.
+- Authenticated Admin API same-value description save and public read matched.
+- Authenticated Admin API saved existing contact values; public fields matched.
+- Temporary upload of the existing Dune cover was immediately exposed by public details and served as JPEG; temporary image row/files removed afterward.
+- npm test --prefix backend: 21 passed, 0 failed (with local socket permission).
+- Modified JavaScript syntax checks passed.
+
+Remaining content limitations
+- Address, email, phone, opening hours and map URL are blank in Oracle. Administrator must supply actual information. No contact information invented; no configured-directions link can be visually tested yet.
+- Books 1022, 1023, 1025 have no uploaded covers. Bundled files for 1006 and 1010 are publisher placeholders. Fallbacks are intentional.
+- Book 1001 bundled image is a different-language edition and was not installed as the English edition cover; its existing external source remains pending administrator review.
+- Book 1025 has a technical title assigned to Andy Weir and Fantasy. Books 1022/1023 also need title/author/ISBN review. No guessed bibliographic corrections applied.
+- See PUBLIC_CATALOG_AUDIT.txt for exact records requiring administrator review.
+- Native suggestion keyboard popup behavior may vary by browser. Enter submission was exercised in Chrome; individual OS-native popup arrow selection was not automated.
+- Admin/Staff credential login and a populated contact/directions visual state require administrator-supplied credentials/data.
+
+Modified existing files
+frontend/index.html
+frontend/catalog.html
+frontend/book-details.html
+frontend/books.html
+frontend/settings.html
+frontend/css/style.css
+frontend/js/public-catalog.js
+frontend/js/books.js
+frontend/js/api.js
+backend/controllers/catalog.controller.js
+backend/controllers/books.controller.js
+backend/utils/librarySettings.js
+backend/seedCovers.js
+database/Library_System.sql
+
+Added files
+frontend/assets/library-reading-room.jpg
+frontend/assets/IMAGE-CREDITS.txt
+backend/scripts/upgrade-public-catalog.js
+backend/scripts/repair-public-covers.js
+backend/scripts/audit-public-catalog.js
+backend/test_public_polish.test.js
+PUBLIC_CATALOG_AUDIT.txt
+PUBLIC_HOMEPAGE_REVIEW.txt
+
+Maintenance commands (from backend directory)
+node scripts/upgrade-public-catalog.js — idempotent description column/view upgrade only.
+node scripts/repair-public-covers.js — verified seeded external references only; does not supersede newer Admin uploads.
+node scripts/audit-public-catalog.js — read-only audit.

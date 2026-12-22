@@ -1,0 +1,20 @@
+About section: Reading room at Stockholm public library, Daniel Forsman.
+Source: https://unsplash.com/photos/a-library-filled-with-lots-of-tables-and-chairs-opPMZgpkfnY
+Image: https://images.unsplash.com/photo-1702974915123-16739a9c3577
+License: https://unsplash.com/license (free use, including website use).
+Downloaded 2026-12-02. Illustrative library photograph; not a claim about this university's premises.
+Hero image retained unchanged from the existing project.
+
+Book 1022: Deep Learning Systems, Andres Rodriguez, ISBN 9781681739687 (hardcover).
+Cover retrieved from the Open Library Covers API and stored at /uploads/cover_1022.jpg.
+Book 1023: Reinforcement Learning: An Introduction, Richard S. Sutton and Andrew G. Barto, ISBN 9780262039246.
+Cover retrieved from the Open Library Covers API and stored at /uploads/cover_1023.jpg.
+Cover API: https://openlibrary.org/dev/docs/api/covers
+
+Book 1006: The Martian, Andy Weir, ISBN 9780553418026 (Ballantine paperback).
+Cover retrieved from Penguin Random House's ISBN-specific cover listing and stored at /uploads/cover_1006.jpg.
+Source: https://www.penguinrandomhouse.com/books/234102/the-martian-by-andy-weir/paperback/
+
+Book 1010: The Hobbit, J.R.R. Tolkien, ISBN 9780547928227 (2012 paperback).
+Cover retrieved from the ISBN-matched product listing and stored at /uploads/cover_1010.jpg.
+Source: https://www.thebookco.com/the-hobbit-9780547928227/

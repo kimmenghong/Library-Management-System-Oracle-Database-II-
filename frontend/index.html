@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore the library catalog, discover new arrivals, and find resources for learning and research.">
+  <title>Advanced University Library | Discover. Learn. Explore.</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="library-logo.png">
+  <link rel="stylesheet" href="css/style.css?v=holiday-closed-20261208">
+</head>
+<body class="public-site" data-page="home">
+  <header class="public-header">
+    <nav class="navbar navbar-expand-lg container" aria-label="Main navigation">
+      <a class="navbar-brand public-brand" href="index.html">
+        <span class="public-brand-mark" aria-hidden="true"><img src="library-logo.png" alt=""></span>
+        <span><strong id="publicLibraryName">Advanced University Library</strong><small>Learning & research</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNav"
+        aria-controls="publicNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="publicNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="catalog.html">Book Catalog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-primary" href="login.html"><i class="fa-solid fa-arrow-right-to-bracket me-1" aria-hidden="true"></i>Sign In</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="public-hero">
+      <div class="container public-hero-inner">
+        <div class="public-hero-copy">
+          <p class="public-eyebrow">Welcome to our library</p>
+          <h1>Discover. Learn. Explore.</h1>
+          <p class="public-hero-description">
+            Explore our library collection, discover new books, and access resources that support your learning and research.
+          </p>
+          <form class="public-search-form" id="homeSearchForm" role="search">
+            <label class="visually-hidden" for="homeSearch">Search by book title, author, ISBN, or category</label>
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input id="homeSearch" name="search" type="search" placeholder="Search title, author, ISBN, or category" maxlength="100">
+            <button class="btn btn-primary" type="submit">Search Books</button>
+          </form>
+          <div class="public-hero-actions">
+            <a class="btn btn-light" href="catalog.html">Browse Books <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+            <a class="btn btn-outline-light" href="#contact">Contact the Library Desk</a>
+          </div>
+        </div>
+        <div class="public-hero-photo" role="img" aria-label="Bookshelves and reading tables in a library"></div>
+      </div>
+    </section>
+
+    <section class="public-stats-section" aria-label="Library statistics">
+      <div class="container">
+        <div class="public-stats-grid">
+          <div class="public-stat"><span class="public-stat-icon"><i class="fa-solid fa-book" aria-hidden="true"></i></span><div><strong id="statTitles">Loading...</strong><span>Book Titles</span></div></div>
+          <div class="public-stat"><span class="public-stat-icon"><i class="fa-solid fa-copy" aria-hidden="true"></i></span><div><strong id="statCopies">Loading...</strong><span>Available Copies</span></div></div>
+          <div class="public-stat"><span class="public-stat-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><div><strong id="statCategories">Loading...</strong><span>Book Categories</span></div></div>
+        </div>
+        <div id="publicStatsMessage" class="public-stats-message" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="public-section" id="categories">
+      <div class="container">
+        <div class="public-section-heading">
+          <div><p class="public-eyebrow">Explore the collection</p><h2>Browse by Category</h2></div>
+          <a class="public-text-link" href="catalog.html">View all books <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+        </div>
+        <div class="public-category-grid" id="categoryGrid" aria-live="polite">
+          <p class="public-loading">Loading categories...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="public-section public-section-muted" id="newArrivals">
+      <div class="container">
+        <div class="public-section-heading">
+          <div><p class="public-eyebrow">Recently added</p><h2>New Arrivals</h2></div>
+          <a class="public-text-link" href="catalog.html?sort=newest">View All Books <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+        </div>
+        <div class="public-book-grid public-book-grid-home" id="newArrivalsGrid" aria-live="polite">
+          <p class="public-loading">Loading recent titles...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="public-section" id="popularSection" hidden>
+      <div class="container">
+        <div class="public-section-heading">
+          <div><p class="public-eyebrow">From borrowing history</p><h2>Most Popular Books</h2></div>
+        </div>
+        <div class="public-book-grid public-book-grid-home" id="popularBooksGrid"></div>
+      </div>
+    </section>
+
+    <section class="public-section public-about-section" id="about">
+      <div class="container public-about-grid">
+        <div class="public-about-photo" role="img" aria-label="A bright library reading room with study tables"></div>
+        <div class="public-about-copy">
+          <p class="public-eyebrow">About our library</p>
+          <h2>Space to read, learn, and research.</h2>
+          <p>Our library supports learning and research by helping readers find books and organize access to the collection.</p>
+          <p>Use the catalog to discover titles and check copy availability. Contact the library desk for help with borrowing or reservations.</p>
+          <a class="btn btn-primary" href="catalog.html">Explore the Catalog</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="public-section public-section-muted" id="services">
+      <div class="container">
+        <div class="public-section-heading public-section-heading-centered">
+          <div><p class="public-eyebrow">How we can help</p><h2>Library Services</h2></div>
+        </div>
+        <div class="public-service-grid">
+          <article class="public-service"><span><i class="fa-solid fa-book-open" aria-hidden="true"></i></span><h3>Book Borrowing</h3><p>Borrow and return physical copies through the library circulation desk.</p></article>
+          <article class="public-service"><span><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><h3>Book Reservations</h3><p>Ask library staff to place a reservation for an eligible title.</p></article>
+          <article class="public-service"><span><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><h3>Catalog Search</h3><p>Search titles, authors, ISBNs, and categories in the live collection.</p></article>
+          <article class="public-service"><span><i class="fa-solid fa-user-group" aria-hidden="true"></i></span><h3>Member Services</h3><p>Contact library staff for membership and account assistance.</p></article>
+        </div>
+        <p class="public-service-note">Borrowing and reservations are handled by authorized library staff. Contact the library desk for assistance.</p>
+      </div>
+    </section>
+
+    <section class="public-section public-contact-section" id="contact">
+      <div class="container public-contact-grid">
+        <div>
+          <p class="public-eyebrow">Get in touch</p>
+          <h2>Contact the Library</h2>
+          <p class="public-contact-intro" id="libraryContactIntro">Contact the library desk, check today's opening status, and view the weekly schedule and upcoming closures.</p>
+        </div>
+        <div class="public-contact-details" id="libraryContact" aria-live="polite">
+          <p class="public-loading">Loading library contact information...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="public-footer">
+    <div class="container public-footer-grid">
+      <div>
+        <a class="public-brand public-footer-brand" href="index.html"><span class="public-brand-mark" aria-hidden="true"><img src="library-logo.png" alt=""></span><span><strong id="footerLibraryName">Advanced University Library</strong><small>Learning & research</small></span></a>
+        <p class="public-footer-description">Explore the collection and find resources to support learning and research.</p>
+      </div>
+      <div><h2>Quick Links</h2><a href="catalog.html">Book Catalog</a><a href="#about">About Us</a><a href="#contact">Contact Us</a></div>
+      <div><h2>Library Desk</h2><p>Borrowing and reservations are handled by library staff.</p><a href="#contact">Contact Us</a></div>
+    </div>
+    <div class="container public-footer-bottom"><span>&copy; <span id="copyrightYear"></span> <span id="copyrightLibraryName">Advanced University Library</span></span><span>Developed by <strong>KIM MENG HONG</strong></span></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/public-catalog.js?v=nearest-one-holiday-20261219"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-12-06T16:18:42.696Z",
+  "connected_schema": "ADVANCED_LIBRARY_MANAGEMENT",
+  "total_titles": 24,
+  "unassigned_authors": [
+    {
+      "AUTHOR_ID": 1020,
+      "AUTHOR_NAME": "Yoshua Bengio"
+    }
+  ],
+  "flagged_records": [
+    {
+      "book_id": 1001,
+      "title": "Harry Potter and the Philosopher's Stone",
+      "author": "J.K. Rowling",
+      "category": "Fantasy",
+      "issues": [
+        "An unused local image is Russian-language; the Admin API currently selects an external ISBN cover for this record. Verify the active external cover before relying on it.",
+        "External cover: verify image identity and availability"
+      ]
+    }
+  ],
+  "manual_review": "No catalog rows were changed. Review flagged records in Admin before making edits or deletions."
+}
